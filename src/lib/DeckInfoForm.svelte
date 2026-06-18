@@ -1,6 +1,7 @@
 <script lang="ts">
     import { Button, Input, Label, Select, Toggle } from "flowbite-svelte";
     import type { Legend, Option } from "./types";
+    import { goto } from "$app/navigation";
 
     let { legends } = $props();
 
@@ -25,6 +26,15 @@
     );
 
     let selectedPlatform = $state("");
+
+    const submitForm = (e: SubmitEvent) => {
+        e.preventDefault();
+        const ws = new WebSocket(`ws://localhost:7878/join`);
+        ws.onopen = () => {
+            console.log("Connected!");
+        };
+        goto("/play");
+    };
 </script>
 
 <div class="flex">
